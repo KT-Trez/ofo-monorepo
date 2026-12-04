@@ -17,6 +17,15 @@ Personal music app: an Android client (Expo) that searches and downloads YouTube
 - Components implement only what the app's design uses; unused variants, sizes and states stay out.
 - Code used by one screen lives in `modules/<screen>/{components,hooks,types.ts,constants.ts}` (e.g. `modules/library/`); `components/` holds only components shared across screens.
 
+## Design
+
+The design lives in two private artifacts on the owner's claude.ai account; read them with the Artifact tool (`action: "read"` with a `path`).
+
+- App screens: https://claude.ai/artifact/TQ7Z9pRqNwqYwp14X7YPAB, all in `project/App.dc.html`.
+- Design system (tokens, components, guidelines): https://claude.ai/artifact/6NaGc72XzPBU9xo4DX346L, starting from `project/README.md`.
+
+Read the matching screen or component before building it. Where the design differs from a spec, an ADR or `CONTEXT.md`, those win; report the difference.
+
 ## Code conventions
 
 - Enum-like values: `as const` object with PascalCase keys and a type via `ValueOf` from `type-fest`, e.g. `DownloadStatus.Queued`. Shared types for an area go in its `types.ts`.
