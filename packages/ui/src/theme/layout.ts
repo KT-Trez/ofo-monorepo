@@ -25,6 +25,7 @@ export const size: Readonly<Record<ThemeSizes, number>> = {
   bottomNav: 68,
   miniPlayer: 60,
   row: 60,
+  settingsRow: 56,
   coverRow: 44,
   controlSm: 36,
   controlMd: 44,

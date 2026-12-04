@@ -7,11 +7,17 @@ the key-value store (ADR-0020).
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The choice is light, dark or system, with system as the default
-- [ ] The theme changes at once, without a restart
-- [ ] After a restart the app starts in the chosen theme, without first showing another one
-- [ ] A missing or invalid stored value gives the default
-- [ ] The settings module is tested with an in-memory store in place of the real one
-- [ ] All texts exist in Polish and English
+- [x] The choice is light, dark or system, with system as the default
+- [x] The theme changes at once, without a restart
+- [x] After a restart the app starts in the chosen theme, without first showing another one
+- [x] A missing or invalid stored value gives the default
+- [x] The settings module is tested with an in-memory store in place of the real one
+- [x] All texts exist in Polish and English
+
+## Comments
+
+- The native splash screen still follows the system theme, because Android draws it before the app's
+  code runs. The first screen of the app is already in the chosen theme.
+- The settings module is `apps/mobile/src/settings/`. New settings go into `createSettings`.

@@ -2,16 +2,16 @@ import { Stack } from 'expo-router';
 import { preventAutoHideAsync } from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { StyleSheet } from 'react-native-unistyles';
-import {
-  NavigationThemeProvider,
-} from '../components/navigation-theme-provider/navigation-theme-provider.tsx';
+import { StyleSheet, useUnistyles } from 'react-native-unistyles';
+import { ThemeName } from '@ofo/ui/theme/types';
+import { NavigationThemeProvider } from '../components/navigation-theme-provider/navigation-theme-provider.tsx';
 import { useAppLoader } from '../hooks/use-app-loader.ts';
 
 void preventAutoHideAsync();
 
 export default () => {
   const isAppLoaded = useAppLoader();
+  const { rt } = useUnistyles();
 
   if (!isAppLoaded) {
     return null;
@@ -20,7 +20,7 @@ export default () => {
   return (
     <GestureHandlerRootView style={styles.root}>
       <NavigationThemeProvider>
-        <StatusBar style="auto" />
+        <StatusBar style={rt.themeName === ThemeName.Dark ? 'light' : 'dark'} />
 
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />

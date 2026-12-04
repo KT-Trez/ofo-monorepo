@@ -64,6 +64,14 @@ export default defineConfig({
         extends: true,
         test: {
           include: ['src/**/*.spec.ts'],
+          name: 'mobile',
+          root: 'apps/mobile',
+        },
+      },
+      {
+        extends: true,
+        test: {
+          include: ['src/**/*.spec.ts'],
           name: 'ui',
           root: 'packages/ui',
         },

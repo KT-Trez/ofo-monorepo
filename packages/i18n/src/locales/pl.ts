@@ -30,4 +30,11 @@ export const pl = {
     search: 'Szukaj',
     settings: 'Ustawienia',
   },
+  settings: {
+    appearance: 'Wygląd',
+    theme: 'Motyw',
+    themeDark: 'Ciemny',
+    themeLight: 'Jasny',
+    themeSystem: 'Systemowy',
+  },
 } as const;

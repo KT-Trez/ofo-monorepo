@@ -215,6 +215,8 @@ export const ThemeSize = {
   MiniPlayer: 'miniPlayer',
   /** Minimum height of list rows (tracks, playlists). */
   Row: 'row',
+  /** Minimum height of rows on the settings screen. */
+  SettingsRow: 'settingsRow',
   /** Cover thumbnail size in list rows. */
   CoverRow: 'coverRow',
   /** Small buttons and icon buttons, small tabs. */

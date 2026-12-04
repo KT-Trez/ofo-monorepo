@@ -31,4 +31,11 @@ export const en: TranslationOf<typeof pl> = {
     search: 'Search',
     settings: 'Settings',
   },
+  settings: {
+    appearance: 'Appearance',
+    theme: 'Theme',
+    themeDark: 'Dark',
+    themeLight: 'Light',
+    themeSystem: 'System',
+  },
 };
