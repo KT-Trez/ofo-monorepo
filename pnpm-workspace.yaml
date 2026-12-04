@@ -36,6 +36,7 @@ catalog:
   drizzle-orm: ^0.45.4
   es-toolkit: ^1.52.0
   expo: ~57.0.27
+  expo-build-properties: ~57.0.24
   expo-constants: ~57.0.21
   expo-crypto: ~57.0.4
   expo-dev-client: ~57.0.19

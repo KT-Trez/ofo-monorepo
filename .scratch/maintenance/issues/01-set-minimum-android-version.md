@@ -5,8 +5,13 @@ nothing sets the minimum, so Expo's lower default applies.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The generated Android project has a minimum SDK version of 29
-- [ ] The note about the missing setting is removed from ADR-0001
-- [ ] The owner is told that the development build has to be rebuilt
+- [x] The generated Android project has a minimum SDK version of 29
+- [x] The note about the missing setting is removed from ADR-0001
+- [x] The owner is told that the development build has to be rebuilt
+
+## Comments
+
+- Set through `expo-build-properties` in `app.json`, together with plain HTTP from the settings
+  ticket 03.
