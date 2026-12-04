@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { TextInputProps } from 'react-native';
+import type { ReactNode, Ref } from 'react';
+import type { TextInput, TextInputProps } from 'react-native';
 
 type TextInputPassThroughProps = Pick<
   TextInputProps,
@@ -37,5 +37,6 @@ export type TextFieldInputProps = TextInputPassThroughProps & {
   onChangeText: (value: string) => void;
   onFocus: () => void;
   placeholder?: string;
+  ref: Ref<TextInput>;
   value: string;
 };

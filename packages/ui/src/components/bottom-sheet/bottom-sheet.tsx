@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { IconButton, IconButtonSize, IconButtonVariant } from '../icon-button';
+import { useKeyboardInset } from './hooks/use-keyboard-inset.ts';
 import type { BottomSheetProps } from './types.ts';
 
 export const BottomSheet = ({
@@ -22,10 +23,11 @@ export const BottomSheet = ({
   onClose,
   title,
 }: BottomSheetProps) => {
-  const [isMounted, setIsMounted] = useState(isOpen);
-  const { height: windowHeight } = useWindowDimensions();
-  const { theme } = useUnistyles();
+  const keyboardInset = useKeyboardInset();
   const visibility = useRef(new Animated.Value(0)).current;
+  const [isMounted, setIsMounted] = useState(isOpen);
+  const { theme } = useUnistyles();
+  const { height: windowHeight } = useWindowDimensions();
 
   useEffect(() => {
     if (isOpen) {
@@ -57,7 +59,7 @@ export const BottomSheet = ({
        * On Android the modal is first laid out without the height of the system bars, so a sheet
        * placed by the modal's own height would open too high and then drop.
        */}
-      <View style={[styles.root, { height: windowHeight }]}>
+      <View style={[styles.root, { height: windowHeight, paddingBottom: keyboardInset }]}>
         <Animated.View style={[styles.fill, { opacity: visibility }]}>
           <Pressable aria-label={closeLabel} onPress={onClose} style={styles.scrim} />
         </Animated.View>
@@ -96,7 +98,9 @@ export const BottomSheet = ({
               />
             </View>
 
-            <ScrollView style={styles.body}>{children}</ScrollView>
+            <ScrollView keyboardShouldPersistTaps="handled" style={styles.body}>
+              {children}
+            </ScrollView>
 
             {footer && <View style={styles.footer}>{footer}</View>}
           </View>
