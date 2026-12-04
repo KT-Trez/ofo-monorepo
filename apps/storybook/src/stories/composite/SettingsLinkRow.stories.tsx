@@ -15,3 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const WithDescription: Story = {
+  args: { description: '192.168.1.20:8080', label: 'Serwer domowy', value: undefined },
+};

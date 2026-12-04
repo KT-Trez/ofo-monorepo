@@ -1,6 +1,6 @@
-export type Setting<TValue extends string> = {
+export type Setting<TValue extends string | null> = {
   read: () => TValue;
-  save: (value: TValue) => void;
+  save: (value: NonNullable<TValue>) => void;
 };
 
 export type SettingsStore = {

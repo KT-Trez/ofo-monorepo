@@ -62,6 +62,40 @@ describe('createSettings', () => {
     });
   });
 
+  describe('mediaServerAddress', () => {
+    const address = 'http://192.168.1.10:8080';
+
+    it('should be empty when nothing is saved', () => {
+      // when
+      const result = createSettings(store).mediaServerAddress.read();
+
+      // then
+      expect(result).toBeNull();
+    });
+
+    it('should be empty when the saved value is not an address', () => {
+      // given
+      items.set('mediaServerAddress', 'serwer domowy');
+
+      // when
+      const result = createSettings(store).mediaServerAddress.read();
+
+      // then
+      expect(result).toBeNull();
+    });
+
+    it('should read back the saved address after a restart', () => {
+      // given
+      createSettings(store).mediaServerAddress.save(address);
+
+      // when
+      const result = createSettings(store).mediaServerAddress.read();
+
+      // then
+      expect(result).toBe(address);
+    });
+  });
+
   describe('theme', () => {
     it('should be the system theme when nothing is saved', () => {
       // when

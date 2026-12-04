@@ -1,5 +1,6 @@
 import { LanguagePreference, type LanguagePreferences } from '@ofo/i18n';
 import { ThemePreference, type ThemePreferences } from '@ofo/ui/theme/types';
+import { parseServerAddress } from '../media-server/parse-server-address.ts';
 import type { Setting, SettingsStore } from './types.ts';
 
 type ChoiceSettingOptions<TValue extends string> = {
@@ -15,11 +16,19 @@ export const createSettings = (store: SettingsStore) => {
       key: 'languagePreference',
       values: Object.values(LanguagePreference),
     }),
+    mediaServerAddress: createAddressSetting(store, 'mediaServerAddress'),
     theme: createChoiceSetting<ThemePreferences>(store, {
       defaultValue: ThemePreference.System,
       key: 'themePreference',
       values: Object.values(ThemePreference),
     }),
+  };
+};
+
+const createAddressSetting = (store: SettingsStore, key: string): Setting<string | null> => {
+  return {
+    read: () => parseServerAddress(store.getItemSync(key) ?? ''),
+    save: value => store.setItemSync(key, value),
   };
 };
 

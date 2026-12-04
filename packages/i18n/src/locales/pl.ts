@@ -2,9 +2,11 @@ export const pl = {
   actions: {
     addTracks: 'Dodaj utwory',
     back: 'Wstecz',
+    cancel: 'Anuluj',
     close: 'Zamknij',
     createPlaylist: 'Utwórz playlistę',
     openPlaylist: 'Otwórz playlistę',
+    save: 'Zapisz',
   },
   library: {
     emptyPlaylists: 'Nie masz jeszcze żadnej playlisty.',
@@ -35,6 +37,23 @@ export const pl = {
     general: 'Ogólne',
     language: 'Język aplikacji',
     languageSystem: 'Systemowy',
+    mediaServer: 'Serwer domowy',
+    mediaServerAddress: 'Adres serwera',
+    mediaServerAddressInvalid: 'Podaj adres, np. 192.168.1.20:8080',
+    mediaServerDescription: 'Serwer wyszukuje i pobiera utwory. Działa tylko w sieci domowej.',
+    mediaServerNotSet: 'Nie ustawiono',
+    mediaServerStatus: {
+      authRequired:
+        'Zapisano, ale ten serwer wymaga uwierzytelnienia, którego aplikacja jeszcze nie obsługuje.',
+      checking: 'Sprawdzam serwer…',
+      mediaDisabled:
+        'Zapisano, ale ten serwer ma wyłączone wyszukiwanie i pobieranie. Włącz funkcję „media” w jego konfiguracji.',
+      unreachable:
+        'Zapisano, ale serwer nie odpowiada. Sprawdź adres i połączenie z siecią domową.',
+      unrecognized: 'Zapisano, ale pod tym adresem nie ma serwera OFO.',
+      working: 'Zapisano. Serwer działa.',
+    },
+    server: 'Serwer',
     theme: 'Motyw',
     themeDark: 'Ciemny',
     themeLight: 'Jasny',
