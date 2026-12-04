@@ -53,7 +53,11 @@ export const BottomSheet = ({
       transparent
       visible={isMounted}
     >
-      <View style={styles.root}>
+      {/*
+       * On Android the modal is first laid out without the height of the system bars, so a sheet
+       * placed by the modal's own height would open too high and then drop.
+       */}
+      <View style={[styles.root, { height: windowHeight }]}>
         <Animated.View style={[styles.fill, { opacity: visibility }]}>
           <Pressable aria-label={closeLabel} onPress={onClose} style={styles.scrim} />
         </Animated.View>
@@ -148,7 +152,6 @@ const styles = StyleSheet.create(theme => ({
     maxHeight: '88%',
   },
   root: {
-    flex: 1,
     justifyContent: 'flex-end',
   },
   scrim: {
