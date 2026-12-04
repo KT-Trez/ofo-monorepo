@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { LanguagePreference, type LanguagePreferences } from '@ofo/i18n';
 import { ThemePreference, type ThemePreferences } from '@ofo/ui/theme/types';
 import { createSettings } from './create-settings.ts';
 import type { SettingsStore } from './types.ts';
@@ -12,6 +13,53 @@ describe('createSettings', () => {
 
   beforeEach(() => {
     items.clear();
+  });
+
+  describe('language', () => {
+    it('should be the system language when nothing is saved', () => {
+      // when
+      const result = createSettings(store).language.read();
+
+      // then
+      expect(result).toBe(LanguagePreference.System);
+    });
+
+    it('should be the system language when the saved value is invalid', () => {
+      // given
+      items.set('languagePreference', 'de');
+
+      // when
+      const result = createSettings(store).language.read();
+
+      // then
+      expect(result).toBe(LanguagePreference.System);
+    });
+
+    it('should read the value saved by older versions of the app', () => {
+      // given
+      items.set('languagePreference', 'pl');
+
+      // when
+      const result = createSettings(store).language.read();
+
+      // then
+      expect(result).toBe(LanguagePreference.Pl);
+    });
+
+    it.for<LanguagePreferences>([
+      LanguagePreference.En,
+      LanguagePreference.Pl,
+      LanguagePreference.System,
+    ])('should read back the saved %s language after a restart', preference => {
+      // given
+      createSettings(store).language.save(preference);
+
+      // when
+      const result = createSettings(store).language.read();
+
+      // then
+      expect(result).toBe(preference);
+    });
   });
 
   describe('theme', () => {

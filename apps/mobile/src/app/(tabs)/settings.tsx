@@ -3,6 +3,7 @@ import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native-unistyles';
 import { SettingsSection } from '@ofo/ui/composite/settings-section';
+import { LanguageRow } from '../../modules/settings/components/language-row.tsx';
 import { ThemeRow } from '../../modules/settings/components/theme-row.tsx';
 
 export default () => {
@@ -13,6 +14,10 @@ export default () => {
       <ScrollView contentContainerStyle={styles.content}>
         <SettingsSection title={t('settings.appearance')}>
           <ThemeRow />
+        </SettingsSection>
+
+        <SettingsSection title={t('settings.general')}>
+          <LanguageRow />
         </SettingsSection>
       </ScrollView>
     </SafeAreaView>

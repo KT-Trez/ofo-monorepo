@@ -12,4 +12,9 @@ export const LanguagePreference = {
 } as const;
 export type LanguagePreferences = ValueOf<typeof LanguagePreference>;
 
+export const LANGUAGE_NAME: Readonly<Record<Languages, string>> = {
+  en: 'English',
+  pl: 'Polski',
+};
+
 export const TRANSLATION_NAMESPACE = 'ofo:common';

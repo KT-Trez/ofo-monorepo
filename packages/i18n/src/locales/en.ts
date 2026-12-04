@@ -33,6 +33,9 @@ export const en: TranslationOf<typeof pl> = {
   },
   settings: {
     appearance: 'Appearance',
+    general: 'General',
+    language: 'App language',
+    languageSystem: 'System',
     theme: 'Theme',
     themeDark: 'Dark',
     themeLight: 'Light',

@@ -17,6 +17,7 @@ const styles = StyleSheet.create(theme => ({
   rows: {
     backgroundColor: theme.colors.surfaceBase,
     borderRadius: theme.radius.default,
+    overflow: 'hidden',
   },
   section: {
     gap: theme.space.sm,

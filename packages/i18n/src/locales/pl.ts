@@ -32,6 +32,9 @@ export const pl = {
   },
   settings: {
     appearance: 'Wygląd',
+    general: 'Ogólne',
+    language: 'Język aplikacji',
+    languageSystem: 'Systemowy',
     theme: 'Motyw',
     themeDark: 'Ciemny',
     themeLight: 'Jasny',
