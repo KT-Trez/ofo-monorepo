@@ -14,7 +14,6 @@ export type SearchParams = {
 
 @Injectable()
 export class MediaSearchService {
-  private static readonly FALLBACK_COVER_URL = 'https://placehold.co/1270x720?text=Not%20found';
   private static readonly SOURCE_YOUTUBE = 'youtube';
 
   constructor(private readonly wdl: YT) {}
@@ -64,7 +63,7 @@ export class MediaSearchService {
               source_id: item.channelId,
             }
           : null,
-      cover_url: item.thumbnails.at(0)?.url ?? MediaSearchService.FALLBACK_COVER_URL,
+      cover_url: item.thumbnails.at(0)?.url ?? null,
       duration_ms: item.durationMs,
       released_at: item.publishedAt,
       source: MediaSearchService.SOURCE_YOUTUBE,

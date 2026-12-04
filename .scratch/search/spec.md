@@ -46,7 +46,11 @@ the download queue.
 
 ## Implementation Decisions
 
-- The app talks only to the media server, never to YouTube. Result covers also come from the server.
+- Searching goes through the media server. Only the covers of the results load straight from
+  YouTube, from the thumbnail address the server returns. They are for preview and are not saved.
+  Keeping an original cover on the device goes through the server (see the covers spec).
+- A result without a thumbnail has no cover address and shows the default cover. Its colour can
+  change after adding, because the track gets its `uid` only then (ADR-0018).
 - Search uses the existing contract operation, with 20 results per page by default, at most 50, and
   an opaque cursor for the next page.
 - Adding a track finds or creates the artist, then the track, then its device-local state, in one

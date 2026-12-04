@@ -80,7 +80,8 @@ export interface paths {
          * Oryginalna okładka (znormalizowana)
          * @description Obraz WebP o proporcjach 16:9 (zachowanych z oryginału), skalowany do maks. 1280×720.
          *     Serwer wybiera najlepszą dostępną miniaturę i usuwa z niej ewentualne czarne pasy.
-         *     Klient nigdy nie łączy się z YouTube bezpośrednio.
+         *     Służy do zapisania okładki na urządzeniu. Wyniki wyszukiwania wskazują miniatury
+         *     bezpośrednio u źródła (`cover_url`).
          */
         get: operations["downloadCover"];
         put?: never;
@@ -246,8 +247,11 @@ export interface components {
             /** Format: date-time */
             released_at?: string | null;
             duration_ms?: number | null;
-            /** @description Ścieżka względna do `/v4/media/{source}/{source_id}/cover`. */
-            cover_url: string;
+            /**
+             * @description Pełny adres miniatury u źródła (np. w YouTube), do podglądu w wynikach.
+             *     `null`, jeśli film nie ma miniatury - klient pokazuje wtedy domyślną okładkę.
+             */
+            cover_url: string | null;
         };
         SearchResults: {
             items: components["schemas"]["MediaTrack"][];
