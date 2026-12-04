@@ -1,4 +1,4 @@
-import { asc, count, desc, eq } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray } from 'drizzle-orm';
 import { keysAfter } from '../core/sort-key.ts';
 import { artist } from '../schema/artist.entity.ts';
 import { PlaylistSortMode, type PlaylistSortModes } from '../schema/playlist-local.constants.ts';
@@ -53,7 +53,7 @@ export class PlaylistRepository extends Repository {
   selectAll() {
     return this.client.db
       .select({
-        isSyncEnabled: playlist.isSyncEnabled,
+        isFileSyncEnabled: playlist.isFileSyncEnabled,
         title: playlist.title,
         trackCount: count(playlistTrack.trackUid),
         uid: playlist.uid,
@@ -100,6 +100,17 @@ export class PlaylistRepository extends Repository {
   }
 
   private async appendTracks(uid: string, trackUids: string[]): Promise<AtomicQuery[]> {
+    const present = await this.client.db
+      .select({ trackUid: playlistTrack.trackUid })
+      .from(playlistTrack)
+      .where(and(eq(playlistTrack.playlistUid, uid), inArray(playlistTrack.trackUid, trackUids)));
+    const presentUids = new Set(present.map(({ trackUid }) => trackUid));
+    const addedUids = trackUids.filter(trackUid => !presentUids.has(trackUid));
+
+    if (addedUids.length === 0) {
+      return [];
+    }
+
     const lastTrack = await this.client.db
       .select({ sortKey: playlistTrack.sortKey })
       .from(playlistTrack)
@@ -107,13 +118,16 @@ export class PlaylistRepository extends Repository {
       .orderBy(desc(playlistTrack.sortKey), desc(playlistTrack.trackUid))
       .limit(1)
       .get();
-    const keys = keysAfter(lastTrack?.sortKey ?? null, trackUids.length);
+    const keys = keysAfter(lastTrack?.sortKey ?? null, addedUids.length);
 
-    return trackUids.map((trackUid, index) =>
-      this.client.db
-        .insert(playlistTrack)
-        .values({ playlistUid: uid, sortKey: keys[index]!, trackUid })
-        .onConflictDoNothing(),
-    );
+    return [
+      ...addedUids.map((trackUid, index) =>
+        this.client.db
+          .insert(playlistTrack)
+          .values({ playlistUid: uid, sortKey: keys[index]!, trackUid })
+          .onConflictDoNothing(),
+      ),
+      this.client.db.update(playlist).set({ updatedAt: new Date() }).where(eq(playlist.uid, uid)),
+    ];
   }
 }

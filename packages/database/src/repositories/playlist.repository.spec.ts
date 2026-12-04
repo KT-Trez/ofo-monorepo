@@ -38,8 +38,8 @@ describe('PlaylistRepository', () => {
 
       // then
       expect(playlists).toEqual([
-        { isSyncEnabled: false, title: 'Siłownia', trackCount: 0, uid: playlistIdB },
-        { isSyncEnabled: false, title: 'Bieganie', trackCount: 2, uid: playlistIdA },
+        { isFileSyncEnabled: false, title: 'Siłownia', trackCount: 0, uid: playlistIdB },
+        { isFileSyncEnabled: false, title: 'Bieganie', trackCount: 2, uid: playlistIdA },
       ]);
     });
 

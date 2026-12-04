@@ -1,7 +1,7 @@
 export type PlaylistCardProps = {
   coverSeed: string;
+  isFileSyncEnabled?: boolean;
   isSelected?: boolean;
-  isSynced?: boolean;
   onPress: () => void;
   title: string;
   trackCount: number;

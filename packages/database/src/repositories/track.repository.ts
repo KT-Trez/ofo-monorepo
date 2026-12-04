@@ -1,6 +1,7 @@
-import { and, eq, type SQL, sql } from 'drizzle-orm';
+import { and, eq, inArray, type SQL, sql } from 'drizzle-orm';
 import { artist } from '../schema/artist.entity.ts';
 import type { Sources } from '../schema/common.constants.ts';
+import { playlist, playlistTrack } from '../schema/playlist.entity.ts';
 import { DownloadStatus } from '../schema/track-local.constants.ts';
 import { trackLocal } from '../schema/track-local.entity.ts';
 import { track } from '../schema/track.entity.ts';
@@ -80,7 +81,19 @@ export class TrackRepository extends Repository {
       .where(eq(trackLocal.trackUid, uid))
       .get();
 
-    await this.client.runAtomic([this.client.db.delete(track).where(eq(track.uid, uid))]);
+    const playlistUids = this.client.db
+      .select({ uid: playlistTrack.playlistUid })
+      .from(playlistTrack)
+      .where(eq(playlistTrack.trackUid, uid));
+
+    await this.client.runAtomic([
+      // before the delete, which cascades to the playlist entries
+      this.client.db
+        .update(playlist)
+        .set({ updatedAt: new Date() })
+        .where(inArray(playlist.uid, playlistUids)),
+      this.client.db.delete(track).where(eq(track.uid, uid)),
+    ]);
   }
 
   private async findUidBySource(source: Sources, sourceId: string) {

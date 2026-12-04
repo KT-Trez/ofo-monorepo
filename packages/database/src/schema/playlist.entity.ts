@@ -3,7 +3,7 @@ import { check, index, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-
 import { boolean } from './boolean.fragment.ts';
 import { isBoolean, isOneOf, isTrimmed, unsafeSqlText } from './common.check.ts';
 import { CoverKind } from './common.constants.ts';
-import { timestamps } from './timestamps.fragment.ts';
+import { timestamps, updatedAt } from './timestamps.fragment.ts';
 import { track } from './track.entity.ts';
 import { uid } from './uid.fragment.ts';
 
@@ -17,7 +17,7 @@ export const playlist = sqliteTable(
     coverKind: text('cover_kind', { enum: [CoverKind.Custom, CoverKind.None] })
       .notNull()
       .default(CoverKind.None),
-    isSyncEnabled: boolean('is_sync_enabled').notNull().default(false),
+    isFileSyncEnabled: boolean('is_file_sync_enabled').notNull().default(false),
     title: text('title').notNull(),
   },
   table => [
@@ -26,7 +26,7 @@ export const playlist = sqliteTable(
       sql`(${table.coverKind} = ${unsafeSqlText(CoverKind.None)}) = (${table.coverHash} IS NULL)`,
     ),
     check('playlist_cover_kind_check', isOneOf(table.coverKind)),
-    check('playlist_is_sync_enabled_check', isBoolean(table.isSyncEnabled)),
+    check('playlist_is_file_sync_enabled_check', isBoolean(table.isFileSyncEnabled)),
     check('playlist_title_check', isTrimmed(table.title)),
   ],
 );
@@ -42,6 +42,7 @@ export const playlistTrack = sqliteTable(
     trackUid: uid('track_uid')
       .notNull()
       .references(() => track.uid, { onDelete: 'cascade' }),
+    updatedAt: updatedAt(),
   },
   table => [
     check('playlist_track_sort_key_check', sql`${table.sortKey} <> ''`),

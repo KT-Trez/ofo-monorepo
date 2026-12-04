@@ -5,8 +5,8 @@ updates the change time of the playlist.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The column exists and is required, and existing entries get a value in the migration
-- [ ] Adding a track to a playlist updates the playlist in the same atomic write
-- [ ] The note about the missing column is removed from ADR-0009
+- [x] The column exists and is required, and existing entries get a value in the migration
+- [x] Adding a track to a playlist updates the playlist in the same atomic write
+- [x] The note about the missing column is removed from ADR-0009

@@ -13,6 +13,6 @@ the database, the contract and the server.
   conflict.
 - Changing the tracks of a playlist also updates the playlist's own `updated_at`, so it can override
   a rename made earlier on another device. How to handle that is left to phase 2.
-- Every synced table needs `updated_at`. `playlist_track` does not have it yet.
+- Every synced table needs `updated_at`.
 - The server limits an `updated_at` from the future to its own time, and pulling changes uses a
   cursor issued by the server, so a wrong device clock does limited harm.

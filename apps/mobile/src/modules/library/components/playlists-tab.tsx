@@ -35,7 +35,7 @@ export const PlaylistsTab = ({
         <View style={{ width: cardWidth }}>
           <PlaylistCard
             coverSeed={playlist.uid}
-            isSynced={playlist.isSyncEnabled}
+            isFileSyncEnabled={playlist.isFileSyncEnabled}
             onPress={() => onOpenPlaylist(playlist.uid)}
             title={playlist.title}
             trackCount={playlist.trackCount}

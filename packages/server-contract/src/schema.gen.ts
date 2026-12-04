@@ -286,7 +286,7 @@ export interface components {
             /** @enum {string} */
             cover_kind: "none" | "custom";
             cover_hash?: string | null;
-            is_sync_enabled: boolean;
+            is_file_sync_enabled: boolean;
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */

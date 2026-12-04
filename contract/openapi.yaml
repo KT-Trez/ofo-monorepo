@@ -479,7 +479,7 @@ components:
         updated_at: { type: string, format: date-time }
     PlaylistRecord:
       type: object
-      required: [uid, title, cover_kind, is_sync_enabled, created_at, updated_at]
+      required: [uid, title, cover_kind, is_file_sync_enabled, created_at, updated_at]
       properties:
         uid: { $ref: '#/components/schemas/Uid' }
         title: { type: string, minLength: 1 }
@@ -487,7 +487,7 @@ components:
           type: string
           enum: [none, custom]
         cover_hash: { type: [string, 'null'], pattern: '^[0-9a-f]{64}$' }
-        is_sync_enabled: { type: boolean }
+        is_file_sync_enabled: { type: boolean }
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
     PlaylistTrackRecord:

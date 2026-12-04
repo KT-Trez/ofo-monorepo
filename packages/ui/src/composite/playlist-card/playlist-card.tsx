@@ -8,8 +8,8 @@ const SYNC_ICON_SIZE = 16;
 
 export const PlaylistCard = ({
   coverSeed,
+  isFileSyncEnabled = false,
   isSelected = false,
-  isSynced = false,
   onPress,
   title,
   trackCount,
@@ -33,7 +33,7 @@ export const PlaylistCard = ({
         </Text>
 
         <View style={styles.meta}>
-          {isSynced && (
+          {isFileSyncEnabled && (
             <Icon
               color={theme.colors.success}
               isFilled
