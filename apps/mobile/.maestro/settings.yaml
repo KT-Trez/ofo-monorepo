@@ -1,0 +1,32 @@
+appId: pm.was.ofo
+name: Theme and language survive a restart
+---
+# The device can be in Polish or English, so the first steps match both. The flow then sets each
+# language in turn, because one of them is the device's own and would pass without being saved.
+- launchApp:
+    clearState: true
+- tapOn: 'Ustawienia|Settings'
+
+- tapOn: 'Ciemny|Dark'
+- tapOn: '(Język aplikacji|App language), .*'
+- tapOn: 'Polski'
+- assertVisible: 'Język aplikacji, Polski'
+
+- launchApp
+- tapOn: 'Ustawienia'
+- assertVisible: 'Język aplikacji, Polski'
+- assertVisible:
+    text: 'Ciemny'
+    selected: true
+
+- tapOn: 'Jasny'
+- tapOn: 'Język aplikacji, Polski'
+- tapOn: 'English'
+- assertVisible: 'App language, English'
+
+- launchApp
+- tapOn: 'Settings'
+- assertVisible: 'App language, English'
+- assertVisible:
+    text: 'Light'
+    selected: true

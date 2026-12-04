@@ -40,7 +40,7 @@ Read the matching screen or component before building it. Where the design diffe
 
 - Data: repositories on an in-memory SQLite database. App logic: plain TypeScript with fakes for network, files and sound. Server: HTTP requests and their answers.
 - Components of `@ofo/ui` with behaviour: `@testing-library/react` on Vitest, rendered through `react-native-web`. Purely visual ones stay in Storybook.
-- Whole app: a few Maestro flows, each added with its screen. The owner runs Maestro and the E2E tests; write them, but do not run them.
+- Whole app: a few Maestro flows in `apps/mobile/.maestro/` (its `README.md` says how to run them), each added with its screen. The owner runs Maestro and the E2E tests; write them, but do not run them.
 
 ## Toolchain gotchas
 
