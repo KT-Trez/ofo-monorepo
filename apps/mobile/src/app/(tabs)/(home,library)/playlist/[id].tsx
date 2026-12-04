@@ -1,7 +1,9 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Text } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles';
 import { useTranslation } from '@ofo/i18n';
 import { Button } from '@ofo/ui/components/button';
 import { IconGlyph } from '@ofo/ui/components/icon';
-import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScreenPlaceholder } from '../../../../components/screen-placeholder.tsx';
 
 export default () => {
@@ -19,6 +21,14 @@ export default () => {
       >
         {t('actions.addTracks')}
       </Button>
+      <Text style={styles.message}>{t('placeholders.trackList')}</Text>
     </ScreenPlaceholder>
   );
 };
+
+const styles = StyleSheet.create(theme => ({
+  message: {
+    ...theme.typography.variants.bodySm,
+    color: theme.colors.textSecondary,
+  },
+}));

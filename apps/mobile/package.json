@@ -15,6 +15,7 @@
     "@ofo/database": "workspace:*",
     "@ofo/i18n": "workspace:*",
     "@ofo/ui": "workspace:*",
+    "es-toolkit": "catalog:",
     "expo": "catalog:",
     "expo-constants": "catalog:",
     "expo-crypto": "catalog:",
@@ -42,6 +43,7 @@
     "@types/react": "catalog:",
     "babel-plugin-inline-import": "catalog:",
     "babel-preset-expo": "catalog:",
+    "type-fest": "catalog:",
     "typescript": "catalog:"
   }
 }
