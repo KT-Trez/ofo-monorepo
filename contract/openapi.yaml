@@ -450,11 +450,11 @@ components:
     # --- rekordy synchronizowane (odpowiadają tabelom współdzielonym modelu danych) ---
     ArtistRecord:
       type: object
-      required: [uid, name, created_at, updated_at]
+      required: [uid, source, source_id, name, created_at, updated_at]
       properties:
         uid: { $ref: '#/components/schemas/Uid' }
-        source: { oneOf: [{ $ref: '#/components/schemas/Source' }, { type: 'null' }] }
-        source_id: { type: [string, 'null'] }
+        source: { $ref: '#/components/schemas/Source' }
+        source_id: { type: string, minLength: 1 }
         name: { type: string, minLength: 1 }
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }

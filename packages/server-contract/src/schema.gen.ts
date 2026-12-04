@@ -255,8 +255,8 @@ export interface components {
         };
         ArtistRecord: {
             uid: components["schemas"]["Uid"];
-            source?: components["schemas"]["Source"] | null;
-            source_id?: string | null;
+            source: components["schemas"]["Source"];
+            source_id: string;
             name: string;
             /** Format: date-time */
             created_at: string;
@@ -529,7 +529,7 @@ export interface operations {
                     "image/webp": string;
                 };
             };
-            /** @description Okładka bez zmian względem `If-None-Match` — klient używa swojej kopii */
+            /** @description Okładka bez zmian względem `If-None-Match` - klient używa swojej kopii */
             304: {
                 headers: {
                     "Cache-Control"?: string;

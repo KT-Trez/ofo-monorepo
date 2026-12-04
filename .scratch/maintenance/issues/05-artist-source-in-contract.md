@@ -5,7 +5,7 @@ user. There are none, and the database requires both, so the contract requires t
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Source and source ID of the artist record are required and not nullable
-- [ ] The types of both sides are regenerated
+- [x] Source and source ID of the artist record are required and not nullable
+- [x] The types of both sides are regenerated
