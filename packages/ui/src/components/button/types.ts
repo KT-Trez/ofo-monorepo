@@ -10,12 +10,12 @@ export const ButtonSize = {
 export type ButtonSizes = ValueOf<typeof ButtonSize>;
 
 export const ButtonVariant = {
+  /** Transparent amber text, e.g. the action of a toast ("Cofnij"). */
+  Accent: 'accent',
   /** Muted red action that removes or retries something, e.g. "Ponów". */
   Danger: 'danger',
   /** Transparent, for low-emphasis actions in toolbars and sheets. */
   Ghost: 'ghost',
-  /** Transparent amber text on `surfaceInverse`, e.g. the action of a toast ("Cofnij"). */
-  OnInverse: 'onInverse',
   /** Amber, for the single main action of a view. Only one per view. */
   Primary: 'primary',
   /** Neutral surface, for every other action. */

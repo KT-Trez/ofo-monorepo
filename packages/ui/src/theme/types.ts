@@ -12,11 +12,11 @@ export const ThemeColor = {
   SurfaceBase: 'surfaceBase',
   /** Surface one level above the base, e.g. a raised card. */
   SurfaceRaised: 'surfaceRaised',
-  /** Highest surface: mini-player, dropdowns. */
+  /** Highest surface: mini-player, toast, dropdowns. */
   SurfaceElevated: 'surfaceElevated',
   /** Hovered or pressed surface. */
   SurfaceHover: 'surfaceHover',
-  /** Inverted surface: toast, selection bar. */
+  /** Inverted surface: selection bar. */
   SurfaceInverse: 'surfaceInverse',
   /** Hovered `surfaceInverse`, e.g. the inverse icon button on the web. Not in the design system yet. */
   SurfaceInverseHover: 'surfaceInverseHover',

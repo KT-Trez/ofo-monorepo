@@ -37,14 +37,14 @@ export const Toast = ({ actionLabel, icon, message, onAction }: ToastProps) => {
       }}
     >
       <View role="status" style={styles.toast}>
-        {icon && <Icon color={theme.colors.accent} isFilled name={icon} size={ICON_SIZE} />}
+        {icon && <Icon color={theme.colors.accentText} isFilled name={icon} size={ICON_SIZE} />}
 
         <Text style={styles.message}>{message}</Text>
 
         {actionLabel && (
           // Button aligns itself to the start; the wrapper is centred in the row instead.
           <View style={styles.action}>
-            <Button onPress={onAction} size={ButtonSize.Sm} variant={ButtonVariant.OnInverse}>
+            <Button onPress={onAction} size={ButtonSize.Sm} variant={ButtonVariant.Accent}>
               {actionLabel}
             </Button>
           </View>
@@ -60,7 +60,7 @@ const styles = StyleSheet.create(theme => ({
   },
   message: {
     ...theme.typography.variants.bodySm,
-    color: theme.colors.textInverse,
+    color: theme.colors.textPrimary,
     flex: 1,
     fontFamily: theme.typography.fontFamily.text.medium,
     // With the toast's own padding, multi-line text keeps 8 px from the edge.
@@ -68,7 +68,7 @@ const styles = StyleSheet.create(theme => ({
   },
   toast: {
     alignItems: 'center',
-    backgroundColor: theme.colors.surfaceInverse,
+    backgroundColor: theme.colors.surfaceElevated,
     borderRadius: theme.radius.default,
     boxShadow: theme.shadows.overlay,
     flexDirection: 'row',
