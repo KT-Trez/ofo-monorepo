@@ -1,7 +1,7 @@
 import { AudioFormat, type AudioFormats } from '@ofo/database/schema/track-local.constants';
 import { LanguagePreference, type LanguagePreferences } from '@ofo/i18n';
 import { ThemePreference, type ThemePreferences } from '@ofo/ui/theme/types';
-import { parseServerAddress } from '../media-server/parse-server-address.ts';
+import { parseServerAddress } from '../media-server/utils/parse-server-address.ts';
 import type { Setting, SettingsStore } from './types.ts';
 
 type ChoiceSettingOptions<TValue extends string> = {

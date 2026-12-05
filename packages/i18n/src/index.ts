@@ -1,3 +1,4 @@
+export { t } from 'i18next';
 export { useTranslation } from 'react-i18next';
 export type { LanguagePreferences, Languages } from './constants.ts';
 export { Language, LANGUAGE_NAME, LanguagePreference } from './constants.ts';

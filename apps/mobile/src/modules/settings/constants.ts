@@ -1,1 +1,1 @@
-export const MEDIA_SERVER_CHECKING = 'checking';
+export const MEDIA_SERVER_CHECKING = 'checking' as const;

@@ -1,27 +1,27 @@
-import { useRef, useState } from 'react';
-import { checkMediaServer } from '../../../media-server/check-media-server.ts';
-import { parseServerAddress } from '../../../media-server/parse-server-address.ts';
+import { useState } from 'react';
+import { parseServerAddress } from '../../../media-server/utils/parse-server-address.ts';
 import { settings } from '../../../settings/settings.ts';
 import { MEDIA_SERVER_CHECKING } from '../constants.ts';
-import type { MediaServerCheck } from '../types.ts';
+import { useMediaServerCheckQuery } from './use-media-server-check-query.ts';
 
 export const useMediaServerForm = () => {
-  const checkController = useRef<AbortController>(null);
   const [address, setAddress] = useState(settings.mediaServerAddress.read);
-  const [check, setCheck] = useState<MediaServerCheck | null>(null);
+  const [checkedAddress, setCheckedAddress] = useState<string | null>(null);
+  const { data: status, isFetching, refetch } = useMediaServerCheckQuery(checkedAddress);
   const [draft, setDraft] = useState('');
   const [isInvalid, setIsInvalid] = useState(false);
 
+  const check = isFetching ? MEDIA_SERVER_CHECKING : status;
+
   const changeDraft = (text: string) => {
-    checkController.current?.abort();
-    setCheck(null);
+    setCheckedAddress(null);
     setDraft(text);
     setIsInvalid(false);
   };
 
   const reset = () => changeDraft(address ?? '');
 
-  const save = async () => {
+  const save = () => {
     const parsed = parseServerAddress(draft);
 
     if (parsed === null) {
@@ -29,18 +29,14 @@ export const useMediaServerForm = () => {
       return;
     }
 
-    changeDraft(parsed);
     setAddress(parsed);
+    setCheckedAddress(parsed);
+    setDraft(parsed);
     settings.mediaServerAddress.save(parsed);
 
-    const controller = new AbortController();
-    checkController.current = controller;
-    setCheck(MEDIA_SERVER_CHECKING);
-
-    const status = await checkMediaServer(parsed, controller.signal);
-
-    if (!controller.signal.aborted) {
-      setCheck(status);
+    // the same address does not start a new check by itself
+    if (parsed === checkedAddress) {
+      void refetch();
     }
   };
 

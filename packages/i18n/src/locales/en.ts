@@ -9,7 +9,21 @@ export const en: TranslationOf<typeof pl> = {
     close: 'Close',
     createPlaylist: 'Create playlist',
     openPlaylist: 'Open playlist',
+    retry: 'Retry',
     save: 'Save',
+  },
+  errors: {
+    extractorOutdated: 'The server cannot handle YouTube. Update yt-dlp on it.',
+    featureDisabled:
+      'Search and downloads are off on this server. Turn on the “media” feature in its configuration.',
+    rateLimited: 'Too many requests in a short time. Try again in a moment.',
+    serverBusy: 'The server is busy. Try again in a moment.',
+    unauthorized: 'This server requires authentication, which the app does not support yet.',
+    unknown: 'Something went wrong. Try again.',
+    unreachable: 'The server does not answer. Check its address and your home network connection.',
+    upstreamBlocked:
+      'YouTube blocks requests from the server. Wait a longer while before trying again.',
+    upstreamUnreachable: 'The server cannot connect to YouTube. Check its internet access.',
   },
   library: {
     emptyPlaylists: "You don't have any playlists yet.",
@@ -32,6 +46,18 @@ export const en: TranslationOf<typeof pl> = {
     playlist: 'Playlist',
     search: 'Search',
     settings: 'Settings',
+  },
+  search: {
+    clear: 'Clear',
+    failed: 'Search failed',
+    noResults: 'Nothing found',
+    noResultsHint: 'Try other words.',
+    placeholder: 'Search YouTube',
+    results: 'Results from YouTube',
+    searching: 'Searching…',
+    serverNotSet: 'No server address',
+    serverNotSetHint: 'Set the address of your home server to search for tracks.',
+    setServer: 'Set address',
   },
   settings: {
     appearance: 'Appearance',
@@ -64,5 +90,8 @@ export const en: TranslationOf<typeof pl> = {
     themeDark: 'Dark',
     themeLight: 'Light',
     themeSystem: 'System',
+  },
+  track: {
+    unknownArtist: 'Unknown artist',
   },
 };

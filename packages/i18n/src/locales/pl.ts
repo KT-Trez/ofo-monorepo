@@ -6,7 +6,22 @@ export const pl = {
     close: 'Zamknij',
     createPlaylist: 'Utwórz playlistę',
     openPlaylist: 'Otwórz playlistę',
+    retry: 'Ponów',
     save: 'Zapisz',
+  },
+  errors: {
+    extractorOutdated: 'Serwer nie radzi sobie z YouTube. Zaktualizuj na nim yt-dlp.',
+    featureDisabled:
+      'Ten serwer ma wyłączone wyszukiwanie i pobieranie. Włącz funkcję „media” w jego konfiguracji.',
+    rateLimited: 'Za dużo zapytań w krótkim czasie. Spróbuj za chwilę.',
+    serverBusy: 'Serwer jest zajęty. Spróbuj za chwilę.',
+    unauthorized: 'Ten serwer wymaga uwierzytelnienia, którego aplikacja jeszcze nie obsługuje.',
+    unknown: 'Coś poszło nie tak. Spróbuj jeszcze raz.',
+    unreachable: 'Serwer nie odpowiada. Sprawdź jego adres i połączenie z siecią domową.',
+    upstreamBlocked:
+      'YouTube blokuje zapytania serwera. Odczekaj dłuższą chwilę, zanim spróbujesz znowu.',
+    upstreamUnreachable:
+      'Serwer nie może połączyć się z YouTube. Sprawdź jego dostęp do internetu.',
   },
   library: {
     emptyPlaylists: 'Nie masz jeszcze żadnej playlisty.',
@@ -31,6 +46,18 @@ export const pl = {
     playlist: 'Playlista',
     search: 'Szukaj',
     settings: 'Ustawienia',
+  },
+  search: {
+    clear: 'Wyczyść',
+    failed: 'Nie udało się wyszukać',
+    noResults: 'Nic nie znaleziono',
+    noResultsHint: 'Spróbuj innych słów.',
+    placeholder: 'Szukaj w YouTube',
+    results: 'Wyniki z YouTube',
+    searching: 'Wyszukiwanie…',
+    serverNotSet: 'Brak adresu serwera',
+    serverNotSetHint: 'Ustaw adres serwera domowego, aby szukać utworów.',
+    setServer: 'Ustaw adres',
   },
   settings: {
     appearance: 'Wygląd',
@@ -62,5 +89,8 @@ export const pl = {
     themeDark: 'Ciemny',
     themeLight: 'Jasny',
     themeSystem: 'Systemowy',
+  },
+  track: {
+    unknownArtist: 'Nieznany autor',
   },
 } as const;

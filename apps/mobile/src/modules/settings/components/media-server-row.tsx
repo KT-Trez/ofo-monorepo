@@ -37,7 +37,7 @@ export const MediaServerRow = () => {
           <>
             <View style={styles.action}>
               <Button isFullwidth onPress={closeSheet} variant={ButtonVariant.Secondary}>
-                {check === null ? t('actions.cancel') : t('actions.close')}
+                {check === undefined ? t('actions.cancel') : t('actions.close')}
               </Button>
             </View>
 
@@ -66,7 +66,7 @@ export const MediaServerRow = () => {
             value={draft}
           />
 
-          {check !== null && <MediaServerCheckMessage check={check} />}
+          {check !== undefined && <MediaServerCheckMessage check={check} />}
         </View>
       </BottomSheet>
     </>

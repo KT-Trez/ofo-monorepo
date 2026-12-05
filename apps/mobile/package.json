@@ -17,6 +17,7 @@
     "@ofo/i18n": "workspace:*",
     "@ofo/server-client": "workspace:*",
     "@ofo/ui": "workspace:*",
+    "@tanstack/react-query": "catalog:",
     "es-toolkit": "catalog:",
     "expo": "catalog:",
     "expo-build-properties": "catalog:",
