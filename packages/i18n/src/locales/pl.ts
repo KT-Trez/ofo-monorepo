@@ -34,6 +34,10 @@ export const pl = {
   },
   settings: {
     appearance: 'Wygląd',
+    audioFormat: 'Format audio',
+    downloadAfterAdding: 'Pobieraj od razu po dodaniu',
+    downloadOnWifiOnly: 'Pobieraj tylko przez Wi‑Fi',
+    downloads: 'Pobieranie',
     general: 'Ogólne',
     language: 'Język aplikacji',
     languageSystem: 'Systemowy',

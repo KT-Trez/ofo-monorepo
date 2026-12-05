@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { AudioFormat, type AudioFormats } from '@ofo/database/schema/track-local.constants';
 import { LanguagePreference, type LanguagePreferences } from '@ofo/i18n';
 import { ThemePreference, type ThemePreferences } from '@ofo/ui/theme/types';
 import { createSettings } from './create-settings.ts';
@@ -13,6 +14,105 @@ describe('createSettings', () => {
 
   beforeEach(() => {
     items.clear();
+  });
+
+  describe('audioFormat', () => {
+    it('should be Opus when nothing is saved', () => {
+      // when
+      const result = createSettings(store).audioFormat.read();
+
+      // then
+      expect(result).toBe(AudioFormat.Opus);
+    });
+
+    it('should be Opus when the saved value is invalid', () => {
+      // given
+      items.set('audioFormat', 'mp3');
+
+      // when
+      const result = createSettings(store).audioFormat.read();
+
+      // then
+      expect(result).toBe(AudioFormat.Opus);
+    });
+
+    it.for<AudioFormats>([AudioFormat.M4a, AudioFormat.Opus])(
+      'should read back the saved %s format after a restart',
+      format => {
+        // given
+        createSettings(store).audioFormat.save(format);
+
+        // when
+        const result = createSettings(store).audioFormat.read();
+
+        // then
+        expect(result).toBe(format);
+      },
+    );
+  });
+
+  describe('downloadAfterAdding', () => {
+    it('should be on when nothing is saved', () => {
+      // when
+      const result = createSettings(store).downloadAfterAdding.read();
+
+      // then
+      expect(result).toBe(true);
+    });
+
+    it('should be on when the saved value is invalid', () => {
+      // given
+      items.set('downloadAfterAdding', 'yes');
+
+      // when
+      const result = createSettings(store).downloadAfterAdding.read();
+
+      // then
+      expect(result).toBe(true);
+    });
+
+    it.for([true, false])('should read back the saved value %s after a restart', value => {
+      // given
+      createSettings(store).downloadAfterAdding.save(value);
+
+      // when
+      const result = createSettings(store).downloadAfterAdding.read();
+
+      // then
+      expect(result).toBe(value);
+    });
+  });
+
+  describe('downloadOnWifiOnly', () => {
+    it('should be on when nothing is saved', () => {
+      // when
+      const result = createSettings(store).downloadOnWifiOnly.read();
+
+      // then
+      expect(result).toBe(true);
+    });
+
+    it('should be on when the saved value is invalid', () => {
+      // given
+      items.set('downloadOnWifiOnly', 'yes');
+
+      // when
+      const result = createSettings(store).downloadOnWifiOnly.read();
+
+      // then
+      expect(result).toBe(true);
+    });
+
+    it.for([true, false])('should read back the saved value %s after a restart', value => {
+      // given
+      createSettings(store).downloadOnWifiOnly.save(value);
+
+      // when
+      const result = createSettings(store).downloadOnWifiOnly.read();
+
+      // then
+      expect(result).toBe(value);
+    });
   });
 
   describe('language', () => {

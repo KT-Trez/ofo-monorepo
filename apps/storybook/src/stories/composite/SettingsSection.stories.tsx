@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
+import { Switch } from '@ofo/ui/components/switch';
 import { Tabs, TabsSize } from '@ofo/ui/components/tabs';
+import { SettingsDivider } from '@ofo/ui/composite/settings-divider';
 import { SettingsRow } from '@ofo/ui/composite/settings-row';
 import { SettingsSection } from '@ofo/ui/composite/settings-section';
 
@@ -32,3 +34,24 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const SeveralRows: Story = {
+  args: {
+    children: (
+      <>
+        <SettingsRow label="Pobieraj od razu po dodaniu">
+          <Switch accessibilityLabel="Pobieraj od razu po dodaniu" isChecked onChange={() => {}} />
+        </SettingsRow>
+        <SettingsDivider />
+        <SettingsRow label="Pobieraj tylko przez Wi‑Fi">
+          <Switch
+            accessibilityLabel="Pobieraj tylko przez Wi‑Fi"
+            isChecked={false}
+            onChange={() => {}}
+          />
+        </SettingsRow>
+      </>
+    ),
+    title: 'Pobieranie',
+  },
+};

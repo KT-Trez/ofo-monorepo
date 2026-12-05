@@ -35,6 +35,10 @@ export const en: TranslationOf<typeof pl> = {
   },
   settings: {
     appearance: 'Appearance',
+    audioFormat: 'Audio format',
+    downloadAfterAdding: 'Download right after adding',
+    downloadOnWifiOnly: 'Download only on Wi‑Fi',
+    downloads: 'Downloads',
     general: 'General',
     language: 'App language',
     languageSystem: 'System',
